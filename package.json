@@ -1,6 +1,6 @@
 {
   "name": "solid-umd",
-  "version": "1.9.10",
+  "version": "1.9.10-readme-patch-1",
   "type": "module",
   "scripts": {
     "build": "rollup -c"
