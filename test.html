@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolidJS UMD Test</title>
+</head>
+<body>
+    <div id="app"></div>
+    <!-- Load SolidJS core first -->
+    <script src="./dist/solid.min.js"></script>
+    <!-- Load SolidJS web -->
+    <script src="./dist/solid-web.min.js"></script>
+    <script>
+        // Use the Solid and SolidWeb globals
+        const { createSignal, createComponent } = Solid;
+        const { render, template, insert } = SolidWeb;
+
+        function Counter() {
+            const [count, setCount] = createSignal(0);
+            
+            // Create elements manually since we don't have a JSX compiler here
+            const btn = document.createElement("button");
+            btn.style.padding = "10px 20px";
+            btn.style.fontSize = "16px";
+            btn.style.cursor = "pointer";
+            btn.style.backgroundColor = "#2c4f7c";
+            btn.style.color = "white";
+            btn.style.border = "none";
+            btn.style.borderRadius = "4px";
+
+            // Reactively update text
+            insert(btn, () => `Count is: ${count()}`);
+            
+            btn.onclick = () => setCount(count() + 1);
+            
+            return btn;
+        }
+
+        render(() => createComponent(Counter, {}), document.getElementById("app"));
+    </script>
+</body>
+</html>
