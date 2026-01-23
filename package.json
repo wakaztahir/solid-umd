@@ -6,8 +6,16 @@
     "build": "rollup -c"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "wakaztahir",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wakaztahir/solid-umd.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wakaztahir/solid-umd/issues"
+  },
+  "homepage": "https://github.com/wakaztahir/solid-umd#readme",
   "description": "",
   "devDependencies": {
     "@rollup/plugin-commonjs": "^29.0.0",
